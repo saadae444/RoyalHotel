@@ -1,0 +1,2 @@
+using RoyalHotel.Core;
+var b=WebApplication.CreateBuilder(args);b.Services.AddControllersWithViews();b.Services.AddAuthentication("Cookies").AddCookie("Cookies",o=>o.LoginPath="/Home/Login");b.Services.AddAuthorization();var app=b.Build();HotelDb.Init();app.UseStaticFiles();app.UseRouting();app.UseAuthentication();app.UseAuthorization();app.MapDefaultControllerRoute();app.Run();

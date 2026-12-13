@@ -1,0 +1,403 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f7f2e8;
+    color: #173b30;
+    font: 16px/1.65 system-ui, sans-serif;
+}
+
+h1, h2, h3, .brand {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    margin: .3em 0;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin: .4em 0;
+}
+
+a {
+    color: inherit;
+}
+
+/* ==================== NAVIGATION ==================== */
+
+header {
+    background: #092c23;
+    color: #f5efe3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 4%;
+    border-bottom: 1px solid #c6a15b;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+}
+
+.brand {
+    letter-spacing: 3px;
+    text-decoration: none;
+    font-size: 22px;
+    color: #d8b879;
+}
+
+.brand small {
+    display: block;
+    text-align: center;
+    font: 10px system-ui;
+    letter-spacing: 5px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    font-size: 13px;
+    text-decoration: none;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: #d8b879;
+}
+
+/* ==================== ACCUEIL ==================== */
+
+section {
+    padding: 65px 6%;
+}
+
+.hero {
+    min-height: 75vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: #fff;
+    background:
+        linear-gradient(90deg, #092c23b8, #092c2344),
+        var(--photo) center/cover,
+        #173b30;
+}
+
+.hero.short {
+    min-height: 48vh;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a17b39;
+    font-weight: 600;
+}
+
+.hero .eyebrow {
+    color: #efd5a0;
+}
+
+/* ==================== BOUTONS ==================== */
+
+.button, button {
+    display: inline-block;
+    background: #c6a15b;
+    color: #092c23;
+    padding: 13px 23px;
+    border: 1px solid #c6a15b;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.button:hover, button:hover {
+    background: #092c23;
+    color: #f5efe3;
+}
+
+.button:focus-visible,
+button:focus-visible {
+    outline: 3px solid #947037;
+    outline-offset: 4px;
+}
+
+/* ==================== ANNULATION ==================== */
+
+.cancel-button {
+    display: inline-block;
+    background: transparent;
+    color: #a33b32;
+    border: 1px solid #a33b32;
+    padding: 12px 20px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: all .3s ease;
+}
+
+.cancel-button:hover {
+    background: #a33b32;
+    color: white;
+}
+
+.cancel-button:active {
+    transform: scale(.97);
+}
+
+/* ==================== MESSAGES ==================== */
+
+.success {
+    background: #e7f3e9;
+    color: #23643b;
+    border-left: 4px solid #23643b;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+.error {
+    color: #a32929;
+}
+
+.alert-error {
+    background: #fbe9e7;
+    color: #a32929;
+    border-left: 4px solid #a32929;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+}
+
+/* ==================== STATUTS ==================== */
+
+.status-confirmed {
+    display: inline-block;
+    background: #e7f3e9;
+    color: #23643b;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-cancelled {
+    display: inline-block;
+    background: #fbe9e7;
+    color: #a33b32;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==================== CHAMBRES ET CARTES ==================== */
+
+.intro {
+    text-align: center;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 24px;
+    margin-top: 32px;
+    text-align: left;
+}
+
+.room, article {
+    background: #fffdf7;
+    border: 1px solid #e0d5bf;
+    overflow: hidden;
+    box-shadow: 0 10px 30px #092c2310;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.room:hover, article:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px #092c2320;
+}
+
+.room img, .gallery img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: #d6c9ad;
+    transition: transform .6s;
+}
+
+.room:hover img, .gallery img:hover {
+    transform: scale(1.035);
+}
+
+.room-body, article:not(.room) {
+    padding: 24px;
+}
+
+.price {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    color: #947037;
+}
+
+.price small {
+    font: 13px system-ui;
+}
+
+/* ==================== SERVICES ==================== */
+
+.feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    background: #092c23;
+    color: #f5efe3;
+}
+
+.feature img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+/* ==================== FORMULAIRES ==================== */
+
+.panel {
+    max-width: 650px;
+    margin: 40px auto;
+    background: #fffdf7;
+    border: 1px solid #c6a15b;
+    padding: 40px;
+}
+
+.panel h1 {
+    font-size: 2.5rem;
+}
+
+label {
+    display: block;
+    margin: 15px 0;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #b9ac91;
+    background: #fff;
+    font: inherit;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #c6a15b;
+    box-shadow: 0 0 0 3px #c6a15b25;
+}
+
+/* ==================== RECHERCHE ET FILTRAGE ==================== */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters input, .filters select {
+    width: auto;
+    flex: 1;
+}
+
+/* ==================== PAGINATION ==================== */
+
+.pagination {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* ==================== GALERIE ==================== */
+
+.gallery a {
+    overflow: hidden;
+}
+
+/* ==================== PIED DE PAGE ==================== */
+
+footer {
+    background: #092c23;
+    color: #e8d5ad;
+    text-align: center;
+    padding: 40px;
+}
+
+footer h2 {
+    font-size: 30px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 700px) {
+
+    .feature {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        position: static;
+    }
+
+    section {
+        padding: 35px 5%;
+    }
+
+    .panel {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    .cancel-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+        scroll-behavior: auto;
+    }
+
+    .room:hover, article:hover {
+        transform: none;
+    }
+}

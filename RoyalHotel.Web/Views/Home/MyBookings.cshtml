@@ -1,0 +1,104 @@
+@model List<Booking>
+
+<section>
+    <h1>Mes séjours</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <p style="color: green; padding: 15px;">
+            @TempData["Success"]
+        </p>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <p style="color: red; padding: 15px;">
+            @TempData["Error"]
+        </p>
+    }
+
+    @if (Model.Count == 0)
+    {
+        <p>Vous n'avez aucune réservation.</p>
+
+        <a class="button" asp-action="Accommodation">
+            Découvrir nos chambres
+        </a>
+    }
+
+    <div class="cards">
+
+        @foreach (var b in Model)
+        {
+            <article>
+                <h3>RH-@b.Id</h3>
+
+                <p>
+                    @b.Start.ToShortDateString()
+                    —
+                    @b.End.ToShortDateString()
+                </p>
+
+                <p>Montant : @b.Total MAD</p>
+
+                @if (b.Status == "Cancelled")
+                {
+                    <p style="color: #a33b32;">
+                        Réservation annulée
+                    </p>
+                }
+                else
+                {
+                    <p>Statut : @b.Status</p>
+
+                    <a class="button"
+                       asp-action="Pdf"
+                       asp-route-id="@b.Id">
+                        Bon PDF
+                    </a>
+                }
+
+                @if (b.Status == "Confirmed" &&
+                     b.Start.Date > DateTime.Today)
+                {
+                    <form asp-action="Cancel"
+                          method="post"
+                          onsubmit="return confirm('Voulez-vous vraiment annuler cette réservation ?');">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                        name="id"
+                          value="@b.Id" />
+
+                        <button type="submit"
+                                class="cancel-button">
+                            Annuler la réservation
+                        </button>
+
+                    </form>
+                }
+            </article>
+        }
+
+    </div>
+</section>
+
+<style>
+    .cancel-button {
+        background: transparent;
+        color: #a33b32;
+        border: 1px solid #a33b32;
+        padding: 12px 20px;
+        margin-top: 15px;
+        cursor: pointer;
+        font-family: inherit;
+        border-radius: 4px;
+        transition: all 0.3s ease;
+    }
+
+    .cancel-button:hover {
+        background: #a33b32;
+        color: white;
+    }
+</style>

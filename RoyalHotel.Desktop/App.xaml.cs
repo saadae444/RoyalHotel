@@ -1,0 +1,1 @@
+using System.Windows; namespace RoyalHotel.Desktop; public partial class App:Application {}

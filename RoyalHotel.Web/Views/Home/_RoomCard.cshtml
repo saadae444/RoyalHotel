@@ -1,0 +1,2 @@
+@model RoomType
+<article class="room"><a asp-action="Details" asp-route-id="@Model.Id"><img loading="lazy" src="@Model.Image" alt="@Model.Name"></a><div class="room-body"><span class="eyebrow">COLLECTION PRIVÉE</span><h3>@Model.Name</h3><p>@Model.Description</p><p class="price">@Model.Price.ToString("N0") MAD <small>/ nuit</small></p><a class="button" asp-action="Book" asp-route-id="@Model.Id">Réserver</a> <a asp-action="Details" asp-route-id="@Model.Id">Découvrir →</a></div></article>
